@@ -1,0 +1,103 @@
+{
+  "theme_strategy": "dark-first",
+  "archetype": "Swiss & High-Contrast (ARCHETYPE 4)",
+  "typography": {
+    "headings": {
+      "family": "Outfit, sans-serif",
+      "instruction": "Use tracking-tight for all headings. Never center headings unless inside a specific centered widget."
+    },
+    "body": {
+      "family": "IBM Plex Sans, sans-serif",
+      "instruction": "Clean, highly legible for dense data."
+    },
+    "monospace": {
+      "family": "IBM Plex Mono, monospace",
+      "instruction": "CRITICAL: Use ONLY for the Timer HH:MM:SS display, task IDs, calendar times, and data points to ensure tabular alignment."
+    }
+  },
+  "colors": {
+    "strategy": "The 'Tinted Grey' Rule. Flat solid colors, no gradients. High contrast.",
+    "dark_mode_palette": {
+      "background": "#0A0A0A",
+      "foreground": "#FFFFFF",
+      "card": "#141414",
+      "border": "#27272A",
+      "primary": "#E0FF32",
+      "primary_foreground": "#000000",
+      "muted": "#1F1F22"
+    },
+    "light_mode_palette": {
+      "background": "#F7F7F8",
+      "foreground": "#0A0A0A",
+      "card": "#FFFFFF",
+      "border": "#E4E4E7",
+      "primary": "#FF3B30",
+      "primary_foreground": "#FFFFFF",
+      "muted": "#F1F1F3"
+    }
+  },
+  "visual_enhancers": {
+    "surfaces": "Grid Borders (The 'Technical' Look). Dashboard widgets should have a flat background, 1px subtle border, no shadow.",
+    "glassmorphism": "Only use for the Global Running Timer Panel if it floats, or Sticky Header. Must have backdrop-blur-xl and 1px delicate inner stroke.",
+    "borders": "Radius must be minimal. Override Tailwind --radius to 4px (rounded-sm) for a precise, technical tool aesthetic."
+  },
+  "grids_and_layouts": {
+    "strategy": "Mode B: High Density Grid for Dashboards & Admin Panels",
+    "dashboard": "Use grid-cols-1 md:grid-cols-3 lg:grid-cols-4 with tight gaps (gap-4 or gap-6). Every pixel must be utilized.",
+    "spacing": "Generous Spacing Philosophy for padding, but tight grid gaps. p-6 or p-8 inside containers with borders to prevent text collision."
+  },
+  "components": {
+    "timer_panel": "Global fixed panel. High contrast (use Glassmorphism over content). Must use IBM Plex Mono for HH:MM:SS.",
+    "cards": "Cardless or Rectangular dense styles. Shadcn Cards customized to have sharp corners and flat colors.",
+    "tables_and_lists": "Dense rows. Status badges must be sharp (rounded-sm). Support drag-and-drop sequence for Tasks.",
+    "charts": "Use Recharts or Shadcn charts. Monochrome or dual-color high-contrast bars. Avoid generic multi-colors."
+  },
+  "motion": {
+    "micro_interactions": "Hover states on all interactive elements. Slight lift (-translate-y-1) for cards. Focus states must have HIGHER contrast.",
+    "timer_animation": "Do not animate the entire timer text. Use a pulsing dot (animate-pulse) next to the active timer."
+  },
+  "accessibility": {
+    "contrast": "Ensure minimum 4.5:1 contrast. Never rely on inheritance for hover text colors.",
+    "testing": "All interactive elements MUST include data-testid (e.g., data-testid='timer-start-btn', data-testid='task-item-123')."
+  },
+  "media": {
+    "icons": "Use @phosphor-icons/react for dense dashboards.",
+    "image_urls": [
+      {
+        "url": "https://images.pexels.com/photos/37148308/pexels-photo-37148308.jpeg",
+        "category": "User Avatars",
+        "description": "Professional headshot for Super Admin / Manager profile"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d",
+        "category": "User Avatars",
+        "description": "Professional headshot for standard User profile"
+      },
+      {
+        "url": "https://images.pexels.com/photos/3964737/pexels-photo-3964737.jpeg",
+        "category": "Login Background / Empty States",
+        "description": "Minimalist Swiss graphic poster design with big numbers, conceptually fitting for a time tracking app."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "You have .js files not .tsx file, so write components as .js or .jsx files.",
+    "Install @phosphor-icons/react, recharts, date-fns, sonner, and a DnD library (e.g., @hello-pangea/dnd).",
+    "Integrate 'Outfit' and 'IBM Plex Sans' & 'IBM Plex Mono' via Google Fonts in public/index.html.",
+    "Global Timer Panel must be persistently visible, display HH:MM:SS (>24h support), and show Current Case/Task.",
+    "Dashboard KPI charts must be rendered using Recharts. Include 'Cases by Status', 'Working Hours by Day', etc.",
+    "Implement Role-based sidebar items.",
+    "No completely transparent backgrounds for dropdowns, modals, or the sticky header. Always use solid or glassmorphism backgrounds."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "DO NOT apply universal transitions (transition: all). Exclude transforms from universal transitions.",
+    "DO NOT center align the app container (.App { text-align: left; }). Left-align for natural reading flow.",
+    "Always explicitly set text color on hover (e.g., hover:bg-slate-900 hover:text-white).",
+    "All interactive elements MUST include a data-testid attribute in kebab-case based on role.",
+    "Use sonner for toast notifications.",
+    "NEVER use AI assistant Emoji characters for icons. Use Phosphor icons.",
+    "NEVER use placeholder image URLs. Use the provided image_urls.",
+    "Prioritize using existing components from src/components/ui.",
+    "Create depth through layered design elements with z-index hierarchy."
+  ]
+}

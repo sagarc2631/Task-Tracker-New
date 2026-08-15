@@ -1,0 +1,29 @@
+{
+  "summary": "Re-verified the axios response interceptor fix in /app/frontend/src/lib/api.js that flattens Pydantic 422 array `detail` into a readable string. All 4 requested scenarios PASS. The React 'Objects are not valid as a React child' crash on invalid-email create-user is FIXED.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results": {
+    "invalid_email_create_user": "PASS - Toast shown: 'email: value is not a valid email address: An email address must have an @-sign.' No React error overlay, no crash. Bypassed HTML5 validation via form.setAttribute('novalidate','').",
+    "duplicate_email": "PASS - Toast 'Email already registered' shown.",
+    "happy_path_create_user": "PASS - 'User created' toast, dialog closed, new user visible in table.",
+    "regression_navigation": "PASS - Dashboard, Users, Cases all load without axios/React errors. Only expected 401 (pre-login) and one 422 (from the invalid-email test itself) network errors in console."
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Users.jsx line 30 still uses `e?.response?.data?.detail || 'Failed'` - relies on interceptor. Consider a shared `formatApiError(e)` helper (already exported from api.js) for defense-in-depth if interceptor is ever removed.",
+    "The interceptor mutates err.response.data.detail directly - safe here but consider using formatApiError instead of mutation for cleaner separation."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (not retested)", "frontend": "100%"},
+  "test_credentials": "sagar.developer2631@gmail.com / Admin@123",
+  "seed_data_creation": "Created one test user via happy-path test: test_user_<random>@example.com",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "The 422 Pydantic error flattening interceptor in /app/frontend/src/lib/api.js is confirmed working. HTML5 email validation must be bypassed for reproducing invalid-email path - use `form.setAttribute('novalidate','')` (setting input.type='text' didn't stick due to React re-render).",
+  "rca of the issue": "RCA: FastAPI returns 422 with `detail` as an array of Pydantic error objects. Frontend previously passed this array directly to sonner's toast.error(), which tries to render objects as React children -> 'Objects are not valid as a React child' overlay crash. FIX: axios response interceptor now flattens `err.response.data.detail` array into a joined string like 'field.name: message; field.name: message' before any toast.error() sees it. Verified live."
+}
